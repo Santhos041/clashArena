@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import Dashboard from "./components/Dashboard";
 import "./styles/global.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API = import.meta.env.VITE_API_URL || "http://18.209.108.193:5000";
 
 export default function App() {
   const [users, setUsers] = useState([]);

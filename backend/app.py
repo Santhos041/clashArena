@@ -8,7 +8,7 @@ import os
 app = Flask(__name__)
 CORS(app, origins="*")
 
-MONGO_URI = os.environ.get('MONGO_URI', 'mongodb://localhost:27017/')
+MONGO_URI = os.environ.get('MONGO_URI', 'mongodb+srv://bde_project:Santhosh2003@capstone.m6v0vvp.mongodb.net/')
 client = MongoClient(MONGO_URI)
 db = client['study_dashboard']
 
