@@ -1,0 +1,275 @@
+.todo-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--p1-base), var(--gold-glow), var(--p2-base));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* ── Panel Header ────────────────────────────────── */
+.todo-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.todo-panel-icon { font-size: 1.2rem; }
+
+.todo-panel-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text-bright);
+  flex: 1;
+}
+
+.todo-count-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-dim);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+
+/* ── Section ─────────────────────────────────────── */
+.todo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.section-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.section-dot--fixed  { background: var(--gold-glow); box-shadow: 0 0 6px var(--gold); }
+.section-dot--custom { background: var(--green);     box-shadow: 0 0 6px var(--green); }
+
+/* ── Todo List ───────────────────────────────────── */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-empty {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-style: italic;
+  text-align: center;
+  padding: 16px;
+  background: var(--bg-deep);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-dim);
+}
+
+/* ── Todo Row ────────────────────────────────────── */
+.todo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.todo-row--done {
+  opacity: 0.6;
+  border-color: var(--green);
+  background: #10b98108;
+}
+
+.todo-row-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-title {
+  font-size: 0.9rem;
+  color: var(--text-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.todo-strikethrough {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.todo-pts-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+}
+
+/* ── Complete Buttons ────────────────────────────── */
+.todo-row-right {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.todo-complete-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.todo-complete-btn--p1 {
+  border-color: var(--p1-dim);
+  color: var(--p1-base);
+}
+.todo-complete-btn--p1:not(:disabled):hover {
+  background: var(--p1-bg);
+  box-shadow: var(--shadow-p1);
+  transform: scale(1.1);
+}
+.todo-complete-btn--p1.todo-complete-btn--done {
+  border-color: var(--p1-base);
+  background: var(--p1-bg);
+  color: var(--p1-glow);
+  font-size: 1.1rem;
+  cursor: default;
+}
+
+.todo-complete-btn--p2 {
+  border-color: var(--p2-dim);
+  color: var(--p2-base);
+}
+.todo-complete-btn--p2:not(:disabled):hover {
+  background: var(--p2-bg);
+  box-shadow: var(--shadow-p2);
+  transform: scale(1.1);
+}
+.todo-complete-btn--p2.todo-complete-btn--done {
+  border-color: var(--p2-base);
+  background: var(--p2-bg);
+  color: var(--p2-glow);
+  font-size: 1.1rem;
+  cursor: default;
+}
+
+/* ── Add Todo ────────────────────────────────────── */
+.todo-add {
+  border-top: 1px solid var(--border-dim);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-add-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+.todo-add-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 180px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text-bright);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.todo-input::placeholder { color: var(--text-dim); }
+.todo-input:focus {
+  border-color: var(--gold-glow);
+  box-shadow: 0 0 0 2px #f59e0b20;
+}
+
+.todo-select {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-bright);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  outline: none;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+.todo-add-btn {
+  background: linear-gradient(135deg, var(--gold), #d97706);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  color: #0d1220;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+.todo-add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+.todo-add-btn:active { transform: translateY(0); }
+
+@media (max-width: 600px) {
+  .todo-panel { padding: 18px; }
+  .todo-add-row { flex-direction: column; }
+  .todo-select, .todo-add-btn { width: 100%; }
+}

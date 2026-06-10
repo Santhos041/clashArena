@@ -1,0 +1,134 @@
+/* ═══════════════════════════════════════════════════
+   STUDY DUEL — Battle Arena Theme
+   Palette: Deep space navy + electric dual accents
+   ═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg-void:       #080c14;
+  --bg-deep:       #0d1220;
+  --bg-card:       #111827;
+  --bg-card-hover: #162033;
+  --border-dim:    #1e293b;
+  --border-glow:   #334155;
+
+  /* Player 1 — Electric Cyan */
+  --p1-base:  #06b6d4;
+  --p1-glow:  #22d3ee;
+  --p1-dim:   #0e7490;
+  --p1-bg:    #06b6d408;
+
+  /* Player 2 — Vivid Violet */
+  --p2-base:  #a855f7;
+  --p2-glow:  #c084fc;
+  --p2-dim:   #7c3aed;
+  --p2-bg:    #a855f708;
+
+  --gold:     #f59e0b;
+  --gold-glow:#fbbf24;
+  --green:    #10b981;
+  --red:      #ef4444;
+
+  --text-bright: #f1f5f9;
+  --text-mid:    #94a3b8;
+  --text-dim:    #475569;
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-p1: 0 0 20px #06b6d430, 0 0 40px #06b6d415;
+  --shadow-p2: 0 0 20px #a855f730, 0 0 40px #a855f715;
+  --shadow-gold: 0 0 20px #f59e0b40;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-bright);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 0%, #06b6d410 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 80% 0%, #a855f710 0%, transparent 60%);
+}
+
+/* ── Loading ─────────────────────────────────────── */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 24px;
+  font-family: var(--font-display);
+  color: var(--text-mid);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.loading-orb {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--p1-base);
+  border-right-color: var(--p2-base);
+  animation: spin 1s linear infinite;
+  box-shadow: var(--shadow-p1);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Flash Notification ──────────────────────────── */
+.flash {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 12px 28px;
+  border-radius: var(--radius-xl);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: flashIn 0.3s ease, flashOut 0.3s ease 2.2s forwards;
+  backdrop-filter: blur(12px);
+  border: 1px solid;
+}
+
+.flash--success {
+  background: #10b98120;
+  border-color: #10b981;
+  color: #34d399;
+  box-shadow: 0 0 20px #10b98140;
+}
+
+.flash--error {
+  background: #ef444420;
+  border-color: #ef4444;
+  color: #f87171;
+  box-shadow: 0 0 20px #ef444440;
+}
+
+@keyframes flashIn  { from { opacity: 0; transform: translateX(-50%) translateY(-12px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes flashOut { from { opacity: 1; } to { opacity: 0; } }
+
+/* ── App Wrapper ─────────────────────────────────── */
+.app { min-height: 100vh; }
+
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 3px; }

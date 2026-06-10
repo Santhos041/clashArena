@@ -1,0 +1,316 @@
+/* Color Palettes & Global Rules */
+:root {
+  --bg-arena: #0b0f19;
+  --bg-card: #161f30;
+  --border-arena: #24334d;
+  --accent-sky: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-gold: #f59e0b;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+}
+
+body {
+  background-color: var(--bg-arena);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0 20px 50px 20px;
+}
+
+/* App Header Layout */
+.app-header {
+  max-width: 1100px;
+  margin: 0 auto 30px auto;
+  padding-top: 30px;
+  padding-bottom: 20px;
+  border-b: 1px solid var(--border-arena);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.app-title p {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-sky);
+  text-transform: uppercase;
+}
+
+.user-selector {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-arena);
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Leaderboard Arena Layout */
+.leaderboard-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-arena);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 1052px;
+  margin: 0 auto 30px auto;
+}
+
+.panel-header-tag {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.duel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.player-card.active-user {
+  border-color: var(--accent-sky);
+  background-color: rgba(36, 51, 77, 0.4);
+}
+
+.player-info-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar-wrapper {
+  font-size: 32px;
+  background-color: var(--bg-arena);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-arena);
+}
+
+.player-name-stack h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.player-rank {
+  margin: 2px 0 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-sky);
+  text-transform: uppercase;
+}
+
+.score-display {
+  text-align: right;
+}
+
+.score-number {
+  font-size: 28px;
+  font-weight: 900;
+  display: block;
+}
+
+.score-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+/* Main Dashboard Architecture Split */
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cards-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Interactive Action Cards */
+.training-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-arena);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.card-title-area h3 {
+  margin: 0;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.card-title-area p {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.progress-container {
+  margin-bottom: 24px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  background-color: var(--bg-arena);
+  height: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-arena);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.dsa-fill { background-color: var(--accent-sky); }
+.sql-fill { background-color: var(--accent-emerald); }
+
+.action-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  transition: background 0.2s;
+}
+
+.dsa-btn { background-color: #0284c7; }
+.dsa-btn:hover { background-color: #0369a1; }
+.sql-btn { background-color: #059669; }
+.sql-btn:hover { background-color: #047857; }
+
+/* Shared Campaign Objectives Section */
+.todo-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-arena);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.todo-panel h3 {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex: 1;
+  background-color: var(--bg-arena);
+  border: 1px solid var(--border-arena);
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+}
+
+.todo-submit-btn {
+  background-color: var(--border-arena);
+  color: white;
+  border: 1px solid #4b5563;
+  padding: 0 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.todo-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background-color: var(--bg-arena);
+  border: 1px solid var(--border-arena);
+  border-radius: 10px;
+}
+
+.todo-item.completed {
+  opacity: 0.5;
+}
+
+.todo-left-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.todo-checkbox {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.todo-title {
+  font-size: 14px;
+}
+
+.todo-title.crossed {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-badge {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
